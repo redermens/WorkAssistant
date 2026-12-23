@@ -1,0 +1,23 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+artifacts/
+.dotnet-hive/
+**/debug.log
+dist/WorkAssistant/data/
+
+# Work Assistant 2.0 Electron
+desktop/node_modules/
+desktop/dist/
+desktop/dist-electron/
+desktop/release/
+desktop/.data/
+desktop/.dev-data/
+desktop/.packaged-data*/
+desktop/.edge-profile-*/
+desktop/.tmp/
+desktop/dist-tests/
+.electron-cache/
+.electron-builder-cache/
+.npm-cache/

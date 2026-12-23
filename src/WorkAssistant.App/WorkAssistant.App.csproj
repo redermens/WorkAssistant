@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>WorkAssistant.App</RootNamespace>
+    <AssemblyName>WorkAssistant</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.1.0</Version>
+    <Product>工作助手</Product>
+    <AssemblyTitle>工作助手</AssemblyTitle>
+    <Description>在本地记录电脑在工作时段内的运行时长。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WorkAssistant.Core\WorkAssistant.Core.csproj" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WPF and WinForms are both referenced for NotifyIcon. Keep their ambiguous
+         implicit namespaces out of non-tray files; TrayService aliases them. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+</Project>

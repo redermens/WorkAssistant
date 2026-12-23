@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; color: #17332f; background: #f7f4eb; }
+button { font: inherit; cursor: pointer; }
+.reminder-shell { width: 100%; height: 100%; padding: 32px 28px 23px; background: #f7f4eb; border: 1px solid #d8d7c9; position: relative; display: flex; flex-direction: column; -webkit-app-region: drag; }
+.reminder-drag { position: absolute; left: 0; right: 0; top: 0; height: 40px; -webkit-app-region: drag; }
+.reminder-close { position: absolute; right: 12px; top: 10px; width: 32px; height: 30px; display: grid; place-items: center; background: transparent; border: 0; border-radius: 8px; color: #74837c; -webkit-app-region: no-drag; z-index: 2; }
+.reminder-close:hover { background: #ebe9dc; color: #17332f; }
+.reminder-head { display: flex; align-items: flex-start; gap: 14px; }
+.clock-badge { width: 50px; height: 50px; border-radius: 16px; background: #fbe8c8; color: #b26b17; display: grid; place-items: center; flex: 0 0 auto; }
+.reminder-head h1 { margin: 0; font-size: 23px; font-weight: 800; line-height: 1.35; }
+.worked-line { margin-top: 3px; color: #9b5a13; font-size: 13.5px; font-weight: 600; }
+.reminder-copy { margin: 14px 0 0; color: #566a65; font-size: 12.5px; line-height: 1.75; }
+.reminder-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.reminder-footer > span { color: #87968f; font-size: 10.5px; white-space: nowrap; }
+.reminder-actions { display: flex; gap: 8px; -webkit-app-region: no-drag; }
+.rbtn { height: 38px; border-radius: 11px; padding: 0 15px; font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.rbtn.secondary { background: #fff; border-color: #d5dfd9; color: #17332f; }
+.rbtn.secondary:hover { background: #f4f8f5; }
+.rbtn.primary { background: #2a9d8f; color: #fff; }
+.rbtn.primary:hover { background: #238c7f; }

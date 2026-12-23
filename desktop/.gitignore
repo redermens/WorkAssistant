@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.data/
+.npm-cache/
+.dev-data/
+.packaged-data*/
+.edge-profile-*/
+.edge-test-profile/
+.tmp/
+.install-test/
+dist-tests/
+.dev-*.log
+.packaged-*.log
+debug.log
+screenshots/edge-*.log

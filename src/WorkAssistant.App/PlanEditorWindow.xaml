@@ -1,0 +1,266 @@
+<Window x:Class="WorkAssistant.App.PlanEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        Title="工作计划"
+        Width="670"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource CanvasBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Microsoft YaHei UI"
+        Icon="Assets/app.ico"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="44"
+                            ResizeBorderThickness="0"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Border Background="{StaticResource CanvasBrush}"
+            BorderBrush="#D5DED8"
+            BorderThickness="1">
+        <Grid>
+            <Button Style="{StaticResource WindowButtonStyle}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,8,12,0"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    Click="DialogClose_Click"
+                    ToolTip="关闭"
+                    automation:AutomationProperties.Name="关闭计划编辑">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" FontSize="10.5" />
+            </Button>
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Focusable="False">
+                <StackPanel Margin="27,19,27,22">
+                    <TextBlock x:Name="HeaderText"
+                               Text="新建工作计划"
+                               FontSize="24"
+                               FontWeight="Bold" />
+                    <TextBlock x:Name="HeaderSubtitle"
+                               Margin="0,5,0,0"
+                               Text="把要完成的工作放进日历，并明确截止时间与交付结果"
+                               FontSize="12.5"
+                               Foreground="{StaticResource MutedBrush}" />
+
+                    <Border Margin="0,16,0,0"
+                            Padding="20,16"
+                            CornerRadius="17"
+                            Background="#FFFFFF"
+                            BorderBrush="{StaticResource LineBrush}"
+                            BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="计划名称 *"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,6" />
+                            <TextBox x:Name="TitleBox"
+                                     Style="{StaticResource InputTextBox}"
+                                     Height="38"
+                                     MaxLength="100"
+                                     automation:AutomationProperties.Name="计划名称" />
+
+                            <Grid Margin="0,13,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="开始时间 *"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Margin="0,0,0,6" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="7" />
+                                            <ColumnDefinition Width="80" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="StartDateBox"
+                                                 Grid.Column="0"
+                                                 Style="{StaticResource InputTextBox}"
+                                                 Height="38"
+                                                 MaxLength="10"
+                                                 ToolTip="例如 2026-12-23"
+                                                 automation:AutomationProperties.Name="开始日期" />
+                                        <TextBox x:Name="StartTimeBox"
+                                                 Grid.Column="2"
+                                                 Style="{StaticResource InputTextBox}"
+                                                 Height="38"
+                                                 MaxLength="5"
+                                                 ToolTip="24 小时制，例如 09:30"
+                                                 automation:AutomationProperties.Name="开始时刻" />
+                                    </Grid>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="截止时间 *"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Margin="0,0,0,6" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="7" />
+                                            <ColumnDefinition Width="80" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="DeadlineDateBox"
+                                                 Grid.Column="0"
+                                                 Style="{StaticResource InputTextBox}"
+                                                 Height="38"
+                                                 MaxLength="10"
+                                                 ToolTip="例如 2026-12-25"
+                                                 automation:AutomationProperties.Name="截止日期" />
+                                        <TextBox x:Name="DeadlineTimeBox"
+                                                 Grid.Column="2"
+                                                 Style="{StaticResource InputTextBox}"
+                                                 Height="38"
+                                                 MaxLength="5"
+                                                 ToolTip="24 小时制，例如 18:00"
+                                                 automation:AutomationProperties.Name="截止时刻" />
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Margin="0,5,0,0"
+                                       Text="日期格式 yyyy-MM-dd，时间使用 24 小时制 HH:mm；按本机时区保存。"
+                                       FontSize="10.5"
+                                       Foreground="{StaticResource MutedBrush}" />
+
+                            <TextBlock Margin="0,13,0,0"
+                                       Text="紧急程度 *"
+                                       FontSize="12"
+                                       FontWeight="SemiBold" />
+                            <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                <RadioButton x:Name="LowRadio"
+                                             Style="{StaticResource UrgencyRadioStyle}"
+                                             GroupName="PlanUrgency"
+                                             Content="低"
+                                             Foreground="{StaticResource UrgencyLowBrush}"
+                                             Background="{StaticResource UrgencyLowSoftBrush}"
+                                             BorderBrush="{StaticResource UrgencyLowBrush}" />
+                                <RadioButton x:Name="MediumRadio"
+                                             Style="{StaticResource UrgencyRadioStyle}"
+                                             GroupName="PlanUrgency"
+                                             Content="中"
+                                             IsChecked="True"
+                                             Foreground="{StaticResource UrgencyMediumBrush}"
+                                             Background="{StaticResource UrgencyMediumSoftBrush}"
+                                             BorderBrush="{StaticResource UrgencyMediumBrush}" />
+                                <RadioButton x:Name="HighRadio"
+                                             Style="{StaticResource UrgencyRadioStyle}"
+                                             GroupName="PlanUrgency"
+                                             Content="高"
+                                             Foreground="{StaticResource UrgencyHighBrush}"
+                                             Background="{StaticResource UrgencyHighSoftBrush}"
+                                             BorderBrush="{StaticResource UrgencyHighBrush}" />
+                                <RadioButton x:Name="CriticalRadio"
+                                             Style="{StaticResource UrgencyRadioStyle}"
+                                             GroupName="PlanUrgency"
+                                             Content="紧急"
+                                             Foreground="{StaticResource UrgencyCriticalBrush}"
+                                             Background="{StaticResource UrgencyCriticalSoftBrush}"
+                                             BorderBrush="{StaticResource UrgencyCriticalBrush}" />
+                            </StackPanel>
+
+                            <TextBlock Margin="0,13,0,0"
+                                       Text="工作目标"
+                                       FontSize="12"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Margin="0,3,0,6"
+                                       Text="希望达成什么结果？描述清楚背景、范围或衡量标准。"
+                                       FontSize="10.5"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <TextBox x:Name="ObjectiveBox"
+                                     Style="{StaticResource InputTextBox}"
+                                     Height="66"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     automation:AutomationProperties.Name="工作目标" />
+
+                            <TextBlock Margin="0,12,0,0"
+                                       Text="交付结果"
+                                       FontSize="12"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Margin="0,3,0,6"
+                                       Text="完成后会交付什么？例如文档、功能、数据或可验收的产出。"
+                                       FontSize="10.5"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <TextBox x:Name="DeliverableBox"
+                                     Style="{StaticResource InputTextBox}"
+                                     Height="66"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     automation:AutomationProperties.Name="交付结果" />
+
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <TextBlock Text="当前状态"
+                                           VerticalAlignment="Center"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                                <ComboBox x:Name="StatusBox"
+                                          Margin="14,0,0,0"
+                                          Width="142"
+                                          Height="34"
+                                          FontSize="12"
+                                          SelectedIndex="0"
+                                          automation:AutomationProperties.Name="当前状态">
+                                    <ComboBoxItem Content="待办" Tag="Open" />
+                                    <ComboBoxItem Content="进行中" Tag="InProgress" />
+                                    <ComboBoxItem Content="已完成" Tag="Completed" />
+                                    <ComboBoxItem Content="已取消" Tag="Cancelled" />
+                                </ComboBox>
+                                <TextBlock Margin="12,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Text="标记“已完成”时会记录完成时间，用于周/月/季度总结。"
+                                           FontSize="10.5"
+                                           Foreground="{StaticResource MutedBrush}" />
+                            </StackPanel>
+
+                            <Border x:Name="ErrorPanel"
+                                    Visibility="Collapsed"
+                                    Margin="0,12,0,0"
+                                    Padding="11,8"
+                                    CornerRadius="9"
+                                    Background="#FBE8EA">
+                                <TextBlock x:Name="ErrorText"
+                                           Foreground="#A63F4B"
+                                           FontSize="11.5"
+                                           TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Margin="0,17,0,0">
+                        <TextBlock Text="* 为必填项"
+                                   VerticalAlignment="Center"
+                                   FontSize="11"
+                                   Foreground="{StaticResource MutedBrush}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource SecondaryButton}"
+                                    Content="取消"
+                                    IsCancel="True"
+                                    MinWidth="82"
+                                    Margin="0,0,10,0" />
+                            <Button x:Name="SaveButton"
+                                    Style="{StaticResource AccentButton}"
+                                    Content="保存计划"
+                                    IsDefault="True"
+                                    Click="Save_Click"
+                                    MinWidth="104" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

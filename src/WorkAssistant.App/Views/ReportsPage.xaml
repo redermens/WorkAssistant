@@ -1,0 +1,286 @@
+<UserControl x:Class="WorkAssistant.App.Views.ReportsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+             FontFamily="Microsoft YaHei UI"
+             Foreground="{StaticResource InkBrush}"
+             UseLayoutRounding="True">
+    <Grid Margin="34,52,34,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="16" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="14" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Page heading -->
+        <Grid Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="日程总结"
+                           FontSize="27"
+                           FontWeight="Bold" />
+                <TextBlock Margin="0,5,0,0"
+                           Text="按周、月或季度调用 Agent，把已完成任务、交付结果与工作时长整理成报告"
+                           FontSize="12.5"
+                           Foreground="{StaticResource MutedBrush}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <Button x:Name="FormatButton"
+                        Style="{StaticResource SecondaryButton}"
+                        Height="34"
+                        Padding="14,0"
+                        FontSize="12"
+                        Content="报告格式"
+                        Click="ReportFormat_Click"
+                        automation:AutomationProperties.Name="配置报告格式" />
+                <Button x:Name="AgentSettingsButton"
+                        Style="{StaticResource SecondaryButton}"
+                        Height="34"
+                        Padding="14,0"
+                        FontSize="12"
+                        Margin="8,0,0,0"
+                        Content="Agent 设置"
+                        Click="AgentSettings_Click"
+                        automation:AutomationProperties.Name="配置报告 Agent" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Period and agent controls -->
+        <Border Grid.Row="2"
+                Style="{StaticResource CardStyle}"
+                Padding="18,13,16,14">
+            <StackPanel>
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="WeekRadio"
+                                     Style="{StaticResource SegmentRadioStyle}"
+                                     GroupName="ReportPeriodType"
+                                     Content="周报"
+                                     Tag="Week"
+                                     IsChecked="True"
+                                     Checked="PeriodType_Checked" />
+                        <RadioButton x:Name="MonthRadio"
+                                     Style="{StaticResource SegmentRadioStyle}"
+                                     GroupName="ReportPeriodType"
+                                     Content="月报"
+                                     Tag="Month"
+                                     Checked="PeriodType_Checked" />
+                        <RadioButton x:Name="QuarterRadio"
+                                     Style="{StaticResource SegmentRadioStyle}"
+                                     GroupName="ReportPeriodType"
+                                     Content="季报"
+                                     Tag="Quarter"
+                                     Checked="PeriodType_Checked" />
+                    </StackPanel>
+                    <TextBlock x:Name="FormatSummaryText"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               FontSize="11"
+                               Foreground="{StaticResource MutedBrush}" />
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="PreviousPeriodButton"
+                                Style="{StaticResource WindowButtonStyle}"
+                                Width="32"
+                                Height="32"
+                                Click="PreviousPeriod_Click"
+                                ToolTip="上一个周期"
+                                automation:AutomationProperties.Name="上一个周期">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76B;" FontSize="11" />
+                        </Button>
+                        <TextBlock x:Name="PeriodLabelText"
+                                   Margin="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="18"
+                                   FontWeight="Bold" />
+                        <TextBlock x:Name="PeriodRangeText"
+                                   Margin="12,1,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource MutedBrush}" />
+                        <Button x:Name="NextPeriodButton"
+                                Style="{StaticResource WindowButtonStyle}"
+                                Width="32"
+                                Height="32"
+                                Margin="8,0,0,0"
+                                Click="NextPeriod_Click"
+                                ToolTip="下一个周期"
+                                automation:AutomationProperties.Name="下一个周期">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76C;" FontSize="11" />
+                        </Button>
+                        <Button x:Name="ThisPeriodButton"
+                                Style="{StaticResource LinkButton}"
+                                Height="30"
+                                Margin="5,0,0,0"
+                                FontSize="11"
+                                Content="回到本期"
+                                Click="ThisPeriod_Click"
+                                Visibility="Collapsed" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="报告 Agent"
+                                   VerticalAlignment="Center"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedBrush}" />
+                        <ComboBox x:Name="AgentCombo"
+                                  Width="168"
+                                  Height="36"
+                                  Margin="8,0,0,0"
+                                  FontSize="12.5"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Id"
+                                  SelectionChanged="AgentCombo_SelectionChanged"
+                                  automation:AutomationProperties.Name="报告 Agent" />
+                        <TextBlock Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Text="仅发送本期计划快照与汇总工时，不发送按键或窗口内容"
+                                   FontSize="10.5"
+                                   Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                    <Button x:Name="GenerateButton"
+                            Style="{StaticResource AccentButton}"
+                            HorizontalAlignment="Right"
+                            Height="38"
+                            Padding="19,0"
+                            Content="生成总结报告"
+                            Click="Generate_Click"
+                            automation:AutomationProperties.Name="生成总结报告" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="BusyBanner"
+                Grid.Row="4"
+                Visibility="Collapsed"
+                Padding="14,9"
+                CornerRadius="12"
+                Background="{StaticResource AccentSoftBrush}">
+            <StackPanel Orientation="Horizontal">
+                <ProgressBar Width="82"
+                             Height="5"
+                             IsIndeterminate="True"
+                             Foreground="{StaticResource AccentBrush}"
+                             Background="#D2E8E1"
+                             BorderThickness="0"
+                             VerticalAlignment="Center" />
+                <TextBlock x:Name="BusyText"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource AccentDarkBrush}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Result area -->
+        <Grid Grid.Row="6">
+            <Border x:Name="EmptyState"
+                    Style="{StaticResource CardStyle}"
+                    Padding="30">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Width="58"
+                            Height="58"
+                            CornerRadius="18"
+                            Background="{StaticResource AccentSoftBrush}">
+                        <TextBlock FontFamily="Segoe MDL2 Assets"
+                                   Text="&#xE8A5;"
+                                   FontSize="25"
+                                   Foreground="{StaticResource AccentDarkBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="EmptyTitle"
+                               Margin="0,15,0,0"
+                               HorizontalAlignment="Center"
+                               FontSize="19"
+                               FontWeight="Bold" />
+                    <TextBlock Margin="0,7,0,0"
+                               MaxWidth="480"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               LineHeight="21"
+                               FontSize="12.5"
+                               Foreground="{StaticResource MutedBrush}"
+                               Text="选择上方 Agent 后点击“生成总结报告”。Agent 会读取本期的已完成任务、未完成任务、工作目标、交付结果与累计工作时长，再按你配置的格式生成文字。" />
+                    <TextBlock x:Name="EmptyHint"
+                               Margin="0,12,0,0"
+                               HorizontalAlignment="Center"
+                               FontSize="11.5"
+                               Foreground="{StaticResource AccentDarkBrush}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Margin="0,17,0,0"
+                            Height="36"
+                            Padding="18,0"
+                            FontSize="12"
+                            Content="查看或修改报告格式"
+                            Click="ReportFormat_Click" />
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="ReportCard"
+                    Style="{StaticResource CardStyle}"
+                    Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="22,15,17,13">
+                        <StackPanel>
+                            <TextBlock x:Name="ReportTitle"
+                                       FontSize="18"
+                                       FontWeight="Bold" />
+                            <TextBlock x:Name="ReportMeta"
+                                       Margin="0,4,0,0"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource MutedBrush}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+                            <Button x:Name="CopyButton"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Height="32"
+                                    Padding="12,0"
+                                    FontSize="11.5"
+                                    Content="复制"
+                                    Click="Copy_Click"
+                                    automation:AutomationProperties.Name="复制报告" />
+                            <Button Style="{StaticResource SecondaryButton}"
+                                    Height="32"
+                                    Padding="12,0"
+                                    Margin="7,0,0,0"
+                                    FontSize="11.5"
+                                    Content="导出 Markdown"
+                                    Click="Export_Click"
+                                    automation:AutomationProperties.Name="导出 Markdown" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="1" Background="{StaticResource LineBrush}" />
+                    <FlowDocumentScrollViewer x:Name="ReportViewer"
+                                              Grid.Row="2"
+                                              Margin="22,12,4,14"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              IsToolBarVisible="False"
+                                              IsSelectionEnabled="True"
+                                              VerticalScrollBarVisibility="Auto"
+                                              Focusable="False" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
